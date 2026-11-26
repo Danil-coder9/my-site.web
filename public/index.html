@@ -1,124 +1,170 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
-		/>
-		<title>Ultraviolet | Sophisticated Web Proxy</title>
-		<meta
-			name="description"
-			content="Ultraviolet is a highly sophisticated proxy used for evading internet censorship or accessing websites in a controlled sandbox using the power of service-workers. Unblock sites today!"
-		/>
-		<meta
-			name="keywords"
-			content="proxy, web proxy, ultraviolet, service workers, unblock websites, unblock chromebook, free web proxy, proxy list, proxy sites, un block chromebook, online proxy, proxy server, proxysite, proxy youtube, bypass securly, bypass iboss, bypass lightspeed filter, holy unblocker, chromebooks, titanium network, unblock youtube, youtube proxy, unblocked youtube, youtube unblocked"
-		/>
-		<meta
-			name="theme-color"
-			media="(prefers-color-scheme: dark)"
-			content="#434c5e"
-		/>
-		<meta name="googlebot" content="index, follow, snippet" />
-		<link rel="shortcut icon" content="favicon.ico" />
-		<link rel="stylesheet" href="index.css" />
-		
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♦️ Póker</title>
+  <script src="uv/uv.bundle.js" defer></script>
+  <script src="uv/uv.config.js" defer></script>
+  <script src="register-sw.js" defer></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      background-color: #0d1117;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    #cards-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .floating-card {
+      position: absolute;
+      bottom: -80px;
+      user-select: none;
+      opacity: 0.14;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.16; }
+      85% { opacity: 0.16; }
+      100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+    }
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .shield {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      background: #161b22;
+      color: #fff;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .shield:hover { border-color: #ef4444; transform: translateY(-1px); }
+    .logo { font-size: 3.6rem; font-weight: 800; margin-bottom: 10px; text-shadow: 0 4px 20px rgba(0,0,0,0.6); }
+    .diamond { color: #ef4444; text-shadow: 0 0 22px rgba(239, 68, 68, 0.55); }
+    .sub { color: #8b949e; margin-bottom: 28px; }
+    form {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      background: rgba(22, 27, 34, 0.92);
+      border: 1px solid #30363d;
+      border-radius: 50px;
+      padding: 6px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+    }
+    form:focus-within { border-color: #ef4444; }
+    input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: #fff;
+      padding: 12px 18px;
+      font-size: 1rem;
+      outline: none;
+    }
+    button[type="submit"] {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 40px;
+      padding: 12px 26px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button[type="submit"]:hover { background: #dc2626; }
+    #error { color: #ef4444; margin-top: 15px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div id="cards-bg"></div>
+  <button class="shield" id="sb">🂡 Modo Escudo</button>
 
-		<script src="baremux/index.js"></script>
-		<script src="uv/uv.bundle.js"></script>
-		<script src="uv/uv.config.js"></script>
+  <div class="content">
+    <div class="logo"><span class="diamond">♦</span> Póker</div>
+    <p class="sub">Navegación total con motor Mojeek</p>
 
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "FAQPage",
-				"mainEntity": [
-					{
-						"@type": "Question",
-						"name": "What is Ultraviolet (Web Proxy)?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Highly sophisticated proxy used for evading internet censorship or accessing websites in a controlled sandbox using the power of service-workers and more!"
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "How do I unblock sites using Ultraviolet?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Simply head to an official site featuring Ultraviolet such as Holy Unblocker or Incognito! You can also self-host Ultraviolet on your own web server for maximum privacy."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "What if Ultraviolet is blocked or not working?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Join the Titanium Network Discord at discord.gg/unblock!"
-						}
-					}
-				]
-			}
-		</script>
-	</head>
+    <form id="uv-form">
+      <input id="uv-search-engine" value="https://mojeek.com" type="hidden">
+      <input id="uv-address" type="text" placeholder="Busca en Mojeek o escribe una URL (ej. tiktok.com)..." required autofocus>
+      <button type="submit">Ir</button>
+    </form>
+    <p id="error"></p>
+  </div>
 
-	<body>
-		<div
-			title="Ultraviolet Logo"
-			class="flex-center logo-wrapper header-center"
-		>
-			<img class="logo" src="uv.png" alt="Ultraviolet" />
-			<h1>Ultraviolet | TN</h1>
-		</div>
-		<div class="flex-center desc left-margin">
-			<p>
-				Ultraviolet is highly sophisticated proxy used for evading internet
-				censorship.
-			</p>
-		</div>
+  <script>
+    const bg = document.getElementById("cards-bg");
+    const icons = ["🂡", "🂱", "🃁", "🃑", "🂮", "🂾", "🃎", "🃞", "♠", "♥", "♦", "♣"];
+    for (let i = 0; i < 32; i++) {
+      const el = document.createElement("span");
+      const icon = icons[Math.floor(Math.random() * icons.length)];
+      el.className = "floating-card";
+      el.textContent = icon;
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (24 + Math.random() * 36) + "px";
+      el.style.color = (icon === "♥" || icon === "♦" || icon === "🂱" || icon === "🃁" || icon === "🂾" || icon === "🃎") ? "#ef4444" : "#ffffff";
+      el.style.animationDuration = (10 + Math.random() * 16) + "s";
+      el.style.animationDelay = (-Math.random() * 20) + "s";
+      bg.appendChild(el);
+    }
 
-		<form id="uv-form" class="flex-center">
-			<input
-				id="uv-search-engine"
-				value="https://www.google.com/search?q=%s"
-				type="hidden"
-			/>
-			<input id="uv-address" type="text" placeholder="Search the web freely" />
-		</form>
-		<div class="desc left-margin">
-			<p id="uv-error"></p>
-			<pre id="uv-error-code"></pre>
-		</div>
-		<footer>
-			<div>
-				<a
-					title="The TitaniumNetwork GitHub organization"
-					href="https://github.com/titaniumnetwork-dev"
-					>TitaniumNetwork</a
-				>
-				<a title="The TitaniumNetwork Discord" href="https://discord.gg/unblock"
-					>Discord</a
-				>
-				<a
-					title="The TompHTTP GitHub organization"
-					href="https://github.com/tomphttp"
-					>TompHTTP</a
-				>
-				<a
-					title="The official deployment repository for Ultraviolet"
-					href="https://github.com/titaniumnetwork-dev/Ultraviolet-App"
-					>GitHub</a
-				>
-				<a title="License information" href="credits.html">Credits</a>
-			</div>
-			<div>
-				<span>Ultraviolet &copy; TN 2023</span>
-			</div>
-		</footer>
-		<iframe style="display: none" id="uv-frame"></iframe>
-		<script src="register-sw.js"></script>
-		<script src="search.js"></script>
-		<script src="index.js"></script>
-	</body>
+    if (window.self !== window.top) document.getElementById("sb").style.display = "none";
+
+    document.getElementById("sb").onclick = () => {
+      const u = location.href;
+      const w = window.open("about:blank", "_blank");
+      if (!w) return alert("Activa las ventanas emergentes (pop-ups) para usar el Modo Escudo.");
+      w.document.write('<style>body,html{margin:0;height:100%;overflow:hidden}iframe{width:100%;height:100%;border:none}</style><iframe src="' + u + '" allowfullscreen></iframe>');
+      w.document.close();
+      location.replace("https://google.com");
+    };
+
+    document.getElementById("uv-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await registerSW();
+      } catch (err) {
+        document.getElementById("error").textContent = "Error al iniciar el motor: " + err.message;
+        return;
+      }
+      const val = document.getElementById("uv-address").value.trim();
+      let url = val;
+      if (!/^https?:\/\//i.test(val)) {
+        if (/^([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/.test(val)) {
+          url = "https://" + val;
+        } else {
+          url = "https://mojeek.com" + encodeURIComponent(val);
+        }
+      }
+      location.href = __uv$config.prefix + __uv$config.encodeUrl(url);
+    });
+  </script>
+</body>
 </html>
